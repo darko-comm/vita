@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vita Natura - luksuzni odmor u srcu Hrvatskog zagorja. Smještaj u prirodi blizu Varaždina, savršen za bijeg od gradske vreve.">
+    <meta name="keywords" content="smještaj Varaždin, kuća za odmor, Hrvatsko zagorje, priroda, Vita Natura, luksuzni smještaj">
+    <meta name="author" content="Vita Natura">
+    <meta property="og:title" content="Vita Natura - Život u Prirodi | Varaždin">
+    <meta property="og:description" content="Luksuzni odmor u srcu Hrvatskog zagorja. Pronađite mir i opuštanje u našoj kući okruženoj prirodom.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./images/og-image.jpg">
+    <title>Vita Natura - Život u Prirodi | Varaždin</title>
+    <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* CSS VARIABLES & RESET */
+:root {
+    --color-primary: #2d5016;
+    --color-primary-light: #3a6b1e;
+    --color-primary-dark: #1f3a0f;
+    --color-secondary: #8b7355;
+    --color-accent: #c9a961;
+    --color-neutral-100: #fafaf8;
+    --color-neutral-200: #f5f5f0;
+    --color-neutral-300: #e8e6e0;
+    --color-neutral-700: #4a4a42;
+    --color-neutral-900: #2a2a24;
+    --font-primary: 'Cormorant Garamond', serif;
+    --font-secondary: 'Montserrat', sans-serif;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --container-max-width: 1200px;
+    --container-padding: 2rem;
+    --border-radius: 8px;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.6s ease;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--font-secondary); color: var(--color-neutral-900); background-color: var(--color-neutral-100); line-height: 1.7; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; color: inherit; transition: var(--transition-base); }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* UTILITY CLASSES */
+.container { max-width: var(--container-max-width); margin: 0 auto; padding: 0 var(--container-padding); }
+.container-full { width: 100%; padding: 0; }
+section { padding: var(--spacing-xl) 0; }
+.section-header { text-align: center; margin-bottom: var(--spacing-lg); }
+.section-subtitle { font-family: var(--font-secondary); font-size: 0.875rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--color-secondary); display: block; margin-bottom: var(--spacing-sm); }
+.section-title { font-family: var(--font-primary); font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; color: var(--color-primary-dark); line-height: 1.2; }
+.lead { font-size: 1.25rem; line-height: 1.8; color: var(--color-neutral-700); margin-bottom: var(--spacing-md); }
+.btn { display: inline-block; padding: 1rem 2rem; font-family: var(--font-secondary); font-size: 1rem; font-weight: 500; text-align: center; border-radius: var(--border-radius); transition: var(--transition-base); cursor: pointer; }
+.btn-primary { background-color: var(--color-primary); color: white; box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background-color: var(--color-primary-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-full { width: 100%; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+
+/* NAVIGATION */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); transition: var(--transition-base); }
+.navbar.scrolled { box-shadow: var(--shadow-md); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--container-padding); gap: 2rem; }
+.nav-right { display: flex; align-items: center; gap: 2rem; margin-left: auto; }
+.logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-primary); font-size: 1.5rem; font-weight: 600; color: var(--color-primary); margin-right: auto; }
+.logo-image { height: 60px; width: auto; border-radius: 50%; object-fit: cover; transition: var(--transition-base); }
+.logo-image:hover { transform: scale(1.05); }
+.nav-menu { display: flex; gap: 2rem; align-items: center; margin-right: 0; margin-left: auto; }
+.nav-link { font-family: var(--font-secondary); font-size: 0.95rem; font-weight: 500; color: var(--color-neutral-700); position: relative; }
+.nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background-color: var(--color-primary); transition: var(--transition-base); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+.nav-link.btn-primary { padding: 0.75rem 1.5rem; border-radius: var(--border-radius); background-color: var(--color-primary); color: white; font-weight: 600; }
+.nav-link.btn-primary:hover { background-color: var(--color-primary-light); transform: translateY(-2px); }
+.nav-link.btn-primary::after { display: none; }
+.language-selector { display: flex; gap: 0.5rem; background-color: var(--color-neutral-200); padding: 0.25rem; border-radius: 50px; }
+.lang-btn { padding: 0.5rem 1rem; font-family: var(--font-secondary); font-size: 0.875rem; font-weight: 600; color: var(--color-neutral-700); background-color: transparent; border: none; border-radius: 50px; cursor: pointer; transition: var(--transition-base); }
+.lang-btn:hover { color: var(--color-primary); }
+.lang-btn.active { background-color: var(--color-primary); color: white; }
+.menu-toggle { display: none; flex-direction: column; gap: 5px; padding: 0.5rem; z-index: 1001; }
+.menu-toggle span { width: 25px; height: 3px; background-color: var(--color-primary); border-radius: 2px; transition: var(--transition-base); }
+.menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+/* HERO SECTION */
+.hero { position: relative; height: 100vh; min-height: 700px; display: flex; align-items: center; justify-content: flex-start; overflow: hidden; }
+.hero-background { position: absolute; inset: 0; z-index: 0; }
+.hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.1) 100%); }
+.hero-content { position: relative; z-index: 10; padding: var(--container-padding); max-width: var(--container-max-width); margin: 0 auto; width: 100%; min-height: 600px; padding-top: 10rem; padding-bottom: 4rem; }
+.hero-title-box { animation: fadeInLeft 1s ease-out; }
+.hero-main-title { font-family: var(--font-primary); font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; color: white; line-height: 1.1; text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.5); margin-bottom: 0.5rem; }
+.hero-subtitle { font-family: var(--font-secondary); font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 300; color: rgba(255, 255, 255, 0.95); line-height: 1.4; text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4); }
+.hero-badge { position: absolute; bottom: 3rem; right: 3rem; background: linear-gradient(135deg, #003580 0%, #0057b8 100%); border-radius: 12px; padding: 1.125rem 1.375rem; box-shadow: 0 8px 32px rgba(0, 53, 128, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3); animation: fadeInUp 1s ease-out 0.3s both; min-width: 240px; max-width: 280px; backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.15); }
+.badge-content { display: flex; flex-direction: column; gap: 0.75rem; color: white; }
+.booking-logo { font-family: var(--font-secondary); font-size: 1.25rem; font-weight: 700; color: white; display: flex; align-items: center; gap: 0.1rem; padding-bottom: 0.25rem; }
+.booking-text { color: white; }
+.booking-dot { color: #febb02; font-size: 1.65rem; line-height: 0.5; }
+.booking-com { color: white; }
+.badge-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3) 50%, transparent); margin: 0.125rem 0; }
+.badge-info { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.badge-rating { flex: 1; display: flex; flex-direction: column; gap: 0.375rem; }
+.badge-label { font-size: 1rem; font-weight: 600; color: white; letter-spacing: 0.3px; }
+.stars { display: flex; gap: 0.2rem; }
+.star { color: #febb02; font-size: 0.875rem; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); }
+.badge-score { font-size: 2.25rem; font-weight: 700; line-height: 1; color: white; background-color: rgba(255, 255, 255, 0.15); padding: 0.5rem 1rem; border-radius: 8px; min-width: 70px; text-align: center; border: 2px solid rgba(255, 255, 255, 0.2); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2); }
+
+/* ABOUT SECTION */
+.about { position: relative; background-color: var(--color-neutral-100); overflow: hidden; }
+.about-content { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); align-items: center; }
+.about-text p { margin-bottom: var(--spacing-md); color: var(--color-neutral-700); }
+.about-image { position: relative; }
+.image-wrapper { position: relative; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-lg); }
+.image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-slow); }
+.image-wrapper:hover img { transform: scale(1.05); }
+
+/* AMENITIES SECTION */
+.amenities { background-color: var(--color-neutral-200); position: relative; overflow: hidden; }
+.amenities-background { position: absolute; inset: 0; z-index: 0; background: linear-gradient(40deg, rgb(45, 80, 22), rgb(58, 107, 30)); }
+.amenities-background-svg { display: none; }
+.amenities .container { position: relative; z-index: 10; }
+.gradients-container { position: absolute; width: 100%; height: 100%; filter: blur(40px); }
+.gradients-container.safari-blur { filter: blur(60px); }
+.gradient-blob { position: absolute; width: var(--gradient-size, 80%); height: var(--gradient-size, 80%); top: calc(50% - var(--gradient-size, 80%) / 2); left: calc(50% - var(--gradient-size, 80%) / 2); mix-blend-mode: var(--blending-value, hard-light); }
+.gradient-blob-1 { background: radial-gradient(circle at center, rgba(var(--first-color), 1) 0%, rgba(var(--first-color), 0) 50%) no-repeat; transform-origin: center center; animation: moveVertical 30s ease infinite; opacity: 1; }
+.gradient-blob-2 { background: radial-gradient(circle at center, rgba(var(--second-color), 0.8) 0%, rgba(var(--second-color), 0) 50%) no-repeat; transform-origin: calc(50% - 400px); animation: moveInCircle 20s reverse infinite; opacity: 1; }
+.gradient-blob-3 { background: radial-gradient(circle at center, rgba(var(--third-color), 0.8) 0%, rgba(var(--third-color), 0) 50%) no-repeat; transform-origin: calc(50% + 400px); animation: moveInCircle 40s linear infinite; opacity: 1; }
+.gradient-blob-4 { background: radial-gradient(circle at center, rgba(var(--fourth-color), 0.8) 0%, rgba(var(--fourth-color), 0) 50%) no-repeat; transform-origin: calc(50% - 200px); animation: moveHorizontal 40s ease infinite; opacity: 0.7; }
+.gradient-blob-5 { background: radial-gradient(circle at center, rgba(var(--fifth-color), 0.8) 0%, rgba(var(--fifth-color), 0) 50%) no-repeat; transform-origin: calc(50% - 800px) calc(50% + 800px); animation: moveInCircle 20s ease infinite; opacity: 1; }
+.gradient-interactive { position: absolute; width: 100%; height: 100%; top: -50%; left: -50%; background: radial-gradient(circle at center, rgba(var(--pointer-color), 0.8) 0%, rgba(var(--pointer-color), 0) 50%) no-repeat; mix-blend-mode: var(--blending-value, hard-light); opacity: 0.7; transition: transform 0.05s ease; }
+
+@keyframes moveHorizontal { 0% { transform: translateX(-50%) translateY(-10%); } 50% { transform: translateX(50%) translateY(10%); } 100% { transform: translateX(-50%) translateY(-10%); } }
+@keyframes moveInCircle { 0% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes moveVertical { 0% { transform: translateY(-50%); } 50% { transform: translateY(50%); } 100% { transform: translateY(-50%); } }
+
+.amenities .section-subtitle { color: rgba(255, 255, 255, 0.9); text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.amenities .section-title { color: white; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+.amenities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--spacing-md); margin-bottom: var(--spacing-lg); }
+.amenity-card { position: relative; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: var(--spacing-md); border-radius: 20px; box-shadow: var(--shadow-sm); transition: var(--transition-base); border: 1px solid rgba(255, 255, 255, 0.2); }
+.amenity-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); background-color: rgba(255, 255, 255, 1); }
+.amenity-card-glow { position: absolute; inset: -3px; border-radius: 20px; padding: 3px; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; z-index: -1; }
+.amenity-card:hover .amenity-card-glow { opacity: 1; }
+.amenity-card-glow::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(from calc(var(--angle, 0) * 1deg), transparent 0deg, var(--glow-color-1, #3a6b1e) 60deg, var(--glow-color-2, #8b7355) 120deg, var(--glow-color-3, #c9a961) 180deg, var(--glow-color-2, #8b7355) 240deg, var(--glow-color-1, #3a6b1e) 300deg, transparent 360deg); mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; animation: rotate 8s linear infinite; }
+@keyframes rotate { 0% { --angle: 0; transform: rotate(0deg); } 100% { --angle: 360; transform: rotate(360deg); } }
+.amenity-card-glow-blur { position: absolute; inset: -10px; border-radius: 20px; background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color-1, #3a6b1e) 0%, transparent 50%); opacity: 0; filter: blur(20px); transition: opacity 0.3s ease; z-index: -2; pointer-events: none; }
+.amenity-card:hover .amenity-card-glow-blur { opacity: 0.4; }
+.amenity-icon { font-size: 3rem; margin-bottom: var(--spacing-sm); }
+.amenity-title { font-family: var(--font-primary); font-size: 1.5rem; color: var(--color-primary); margin-bottom: var(--spacing-sm); }
+.amenity-description { color: var(--color-neutral-700); line-height: 1.6; }
+.amenities-extra { background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: var(--spacing-md); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); border: 1px solid rgba(255, 255, 255, 0.2); }
+.extra-title { font-family: var(--font-primary); font-size: 1.75rem; color: var(--color-primary); margin-bottom: var(--spacing-md); text-align: center; }
+.extra-list { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.extra-item { background-color: var(--color-neutral-200); padding: 0.75rem 1.25rem; border-radius: 50px; font-size: 0.95rem; color: var(--color-neutral-700); transition: var(--transition-base); }
+.extra-item:hover { background-color: var(--color-primary); color: white; }
+
+/* GALLERY SECTION */
+.gallery { background-color: var(--color-neutral-100); padding-bottom: var(--spacing-lg); }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; padding: 0 var(--container-padding); }
+.gallery-item { position: relative; aspect-ratio: 4/3; overflow: hidden; border-radius: var(--border-radius); cursor: pointer; }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-slow); }
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent); display: flex; align-items: flex-end; justify-content: center; padding: var(--spacing-md); opacity: 0; transition: var(--transition-base); }
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption { color: white; font-family: var(--font-primary); font-size: 1.25rem; font-weight: 500; }
+
+/* LOCATION SECTION */
+.location { background-color: var(--color-neutral-200); }
+.location-content { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg); align-items: start; }
+.location-info .lead { margin-bottom: var(--spacing-lg); }
+.location-highlights { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.location-item { display: flex; gap: 1rem; align-items: flex-start; background-color: white; padding: var(--spacing-md); border-radius: var(--border-radius); box-shadow: var(--shadow-sm); transition: var(--transition-base); }
+.location-item:hover { box-shadow: var(--shadow-md); transform: translateX(5px); }
+.location-icon { font-size: 2rem; flex-shrink: 0; }
+.location-item h4 { font-family: var(--font-primary); font-size: 1.25rem; color: var(--color-primary); margin-bottom: 0.25rem; }
+.location-item p { font-size: 0.95rem; color: var(--color-neutral-700); margin: 0; }
+.location-map { position: sticky; top: 100px; }
+.map-placeholder { width: 100%; height: 500px; background-color: var(--color-neutral-300); border-radius: var(--border-radius); box-shadow: var(--shadow-md); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+
+/* CONTACT SECTION */
+.contact { background-color: var(--color-neutral-100); }
+.contact-content { display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--spacing-lg); }
+.contact-info .lead { margin-bottom: var(--spacing-lg); }
+.contact-methods { display: flex; flex-direction: column; gap: var(--spacing-md); margin-bottom: var(--spacing-lg); }
+.contact-method { display: flex; gap: 1rem; align-items: center; }
+.method-icon { font-size: 2rem; flex-shrink: 0; }
+.contact-method h4 { font-family: var(--font-primary); font-size: 1.125rem; color: var(--color-primary); margin-bottom: 0.25rem; }
+.contact-method a { color: var(--color-neutral-700); font-size: 1rem; }
+.contact-method a:hover { color: var(--color-primary); }
+.booking-platforms { background-color: var(--color-neutral-200); padding: var(--spacing-md); border-radius: var(--border-radius); }
+.booking-platforms h4 { font-family: var(--font-primary); font-size: 1.25rem; color: var(--color-primary); margin-bottom: var(--spacing-sm); }
+.platform-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+.platform-link { background-color: var(--color-primary); color: white; padding: 0.75rem 1.5rem; border-radius: var(--border-radius); font-weight: 500; transition: var(--transition-base); }
+.platform-link:hover { background-color: var(--color-primary-light); transform: translateY(-2px); }
+.contact-form-wrapper { background-color: white; padding: var(--spacing-md); border-radius: var(--border-radius); box-shadow: var(--shadow-md); }
+.contact-form { display: flex; flex-direction: column; gap: var(--spacing-md); }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); }
+.form-group label { font-weight: 500; color: var(--color-neutral-700); font-size: 0.95rem; }
+.form-group input, .form-group select, .form-group textarea { padding: 0.875rem; border: 2px solid var(--color-neutral-300); border-radius: var(--border-radius); font-family: var(--font-secondary); font-size: 1rem; transition: var(--transition-base); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--color-primary); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-note { font-size: 0.875rem; color: var(--color-neutral-700); text-align: center; margin-top: -0.5rem; }
+
+/* FOOTER */
+.footer { background-color: var(--color-primary-dark); color: white; padding: var(--spacing-lg) 0 var(--spacing-md); }
+.footer-content { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg); flex-wrap: wrap; }
+.footer-left { display: flex; flex-direction: column; gap: var(--spacing-xs); }
+.footer-logo { font-family: var(--font-primary); font-size: 1.75rem; font-weight: 600; }
+.footer-tagline { font-style: italic; color: var(--color-accent); font-size: 1rem; }
+.footer-nav { display: flex; gap: var(--spacing-md); align-items: center; flex: 1; justify-content: center; }
+.footer-nav a { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; transition: var(--transition-base); white-space: nowrap; }
+.footer-nav a:hover { color: white; transform: translateY(-2px); }
+.footer-social { display: flex; gap: 1rem; align-items: center; }
+.social-link { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background-color: rgba(255, 255, 255, 0.1); border-radius: 50%; transition: var(--transition-base); }
+.social-link:hover { background-color: var(--color-accent); transform: translateY(-3px); }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: var(--spacing-md); text-align: center; color: rgba(255, 255, 255, 0.7); font-size: 0.875rem; }
+.footer-bottom p { margin-bottom: 0.5rem; }
+.footer-location { color: var(--color-accent); }
+
+/* BACK TO TOP BUTTON */
+.back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 50px; height: 50px; background-color: var(--color-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transition: var(--transition-base); z-index: 999; }
+.back-to-top.visible { opacity: 1; visibility: visible; }
+.back-to-top:hover { background-color: var(--color-primary-light); transform: translateY(-5px); }
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 968px) {
+    :root { --spacing-lg: 3rem; --spacing-xl: 4rem; }
+    .hero-content { padding-top: 6rem; padding-bottom: 10rem; }
+    .hero-badge { bottom: 1.5rem; right: 1.5rem; min-width: 240px; max-width: 280px; padding: 1.125rem 1.35rem; }
+    .about-content, .location-content, .contact-content { grid-template-columns: 1fr; }
+    .footer-content { flex-direction: column; align-items: flex-start; text-align: center; }
+    .footer-left { width: 100%; align-items: center; }
+    .footer-nav { width: 100%; flex-direction: column; gap: var(--spacing-sm); }
+    .footer-social { width: 100%; justify-content: center; }
+    .location-map { position: relative; top: 0; }
+}
+
+@media (max-width: 768px) {
+    .nav-right { gap: 1rem; }
+    .language-selector { padding: 0.2rem; gap: 0.25rem; }
+    .lang-btn { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+    .menu-toggle { display: flex; }
+    .nav-menu { position: fixed; top: 0; right: -100%; width: 70%; max-width: 300px; height: 100vh; background-color: white; flex-direction: column; padding: 5rem 2rem 2rem; box-shadow: var(--shadow-lg); transition: var(--transition-base); align-items: flex-start; }
+    .nav-menu.active { right: 0; }
+    .nav-link::after { display: none; }
+    .hero-content { padding-top: 8rem; padding-bottom: 2rem; }
+    .hero-badge { bottom: 1.5rem; right: 1rem; min-width: 180px; max-width: 200px; padding: 0.75rem 1rem; }
+    .booking-logo { font-size: 0.875rem; }
+    .booking-dot { font-size: 1.15rem; }
+    .badge-label { font-size: 0.75rem; }
+    .badge-score { font-size: 1.5rem; padding: 0.35rem 0.65rem; min-width: 50px; }
+    .star { font-size: 0.65rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .amenities-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    :root { --container-padding: 1rem; --spacing-md: 1.5rem; --spacing-lg: 2rem; --spacing-xl: 3rem; }
+    .hero { min-height: 600px; }
+    .hero-content { min-height: 500px; padding-top: 6rem; padding-bottom: 1.5rem; }
+    .hero-badge { bottom: 1rem; right: 0.75rem; min-width: 160px; max-width: 180px; padding: 0.65rem 0.875rem; border-radius: 10px; }
+    .booking-logo { font-size: 0.8rem; }
+    .booking-dot { font-size: 1.05rem; }
+    .badge-label { font-size: 0.7rem; }
+    .badge-score { font-size: 1.35rem; padding: 0.3rem 0.6rem; min-width: 45px; }
+    .star { font-size: 0.6rem; }
+    .back-to-top { bottom: 1rem; right: 1rem; width: 45px; height: 45px; }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+@media print {
+    .navbar, .back-to-top, .menu-toggle { display: none; }
+    body { background-color: white; }
+}
+</style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                <img src="./logo.png" alt="Vita Natura Logo" class="logo-image">
+            </a>
+            <div class="nav-right">
+                <div class="language-selector" id="languageSelector">
+                    <button class="lang-btn active" data-lang="hr" aria-label="Hrvatski">HR</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="de" aria-label="Deutsch">DE</button>
+                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Otvori meni">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#pocetna" class="nav-link" data-i18n="nav-home">Početna</a></li>
+                <li><a href="#o-nama" class="nav-link" data-i18n="nav-about">O Nama</a></li>
+                <li><a href="#sadrzaji" class="nav-link" data-i18n="nav-amenities">Sadržaji</a></li>
+                <li><a href="#galerija" class="nav-link" data-i18n="nav-gallery">Galerija</a></li>
+                <li><a href="#lokacija" class="nav-link" data-i18n="nav-location">Lokacija</a></li>
+                <li><a href="mailto:steficamusulin@gmail.com?subject=Upit za rezervaciju - Vita Natura" class="nav-link btn-primary" data-i18n="nav-book">Rezerviraj</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="pocetna" class="hero">
+        <div class="hero-background">
+            <img src="./images/hero-bg.jpg" alt="Vita Natura - kuća za odmor" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-title-box">
+                <h1 class="hero-main-title">Vita Natura</h1>
+                <p class="hero-subtitle">Vaša oaza mira</p>
+            </div>
+            <div class="hero-badge booking-badge">
+                <div class="badge-content">
+                    <div class="booking-logo">
+                        <span class="booking-text">Booking</span><span class="booking-dot">.</span><span class="booking-com">com</span>
+                    </div>
+                    <div class="badge-divider"></div>
+                    <div class="badge-info">
+                        <div class="badge-rating">
+                            <span class="badge-label">Izuzetan</span>
+                            <div class="stars">
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                                <span class="star">★</span>
+                            </div>
+                        </div>
+                        <div class="badge-score">9,9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="o-nama" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" data-i18n="about-subtitle">O Nama</span>
+                <h2 class="section-title" data-i18n="about-title">Vaš Bijeg u Prirodu</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-paragraph" data-i18n="about-p1">
+                        Vita Natura nije samo kuća — to je iskustvo. Smještena usred zelenih krajolika Jalzabeta,
+                        ova privatna kuća za odmor nudi rijedak spoj potpune privatnosti i ugodnog luksuza.
+                    </p>
+                    <p class="about-paragraph" data-i18n="about-p2">
+                        Probudite se uz zvukove prirode, uživajte u jutarnjoj kavi dok sunce grije vrt,
+                        opustite se u toplini jacuzzija ili regenerirajte tijelo u saunom — sve to na jednome mjestu,
+                        samo za vas.
+                    </p>
+                    <p class="about-paragraph" data-i18n="about-p3">
+                        Idealno za parove, obitelji i manje grupe koji traže autentičan bijeg od vreve gradskog života.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <div class="image-wrapper">
+                        <img src="./image.png" alt="Vita Natura eksterijer" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sadrzaji" class="amenities">
+        <div class="amenities-background">
+            <svg class="amenities-background-svg">
+                <defs>
+                    <filter id="blurMe">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+                        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo"/>
+                        <feBlend in="SourceGraphic" in2="goo"/>
+                    </filter>
+                </defs>
+            </svg>
+            <div class="gradients-container" id="gradientsContainer">
+                <div class="gradient-blob gradient-blob-1"></div>
+                <div class="gradient-blob gradient-blob-2"></div>
+                <div class="gradient-blob gradient-blob-3"></div>
+                <div class="gradient-blob gradient-blob-4"></div>
+                <div class="gradient-blob gradient-blob-5"></div>
+                <div class="gradient-interactive" id="gradientInteractive"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" data-i18n="amenities-subtitle">Sadržaji</span>
+                <h2 class="section-title" data-i18n="amenities-title">Sve Što Vam Treba za Savršen Odmor</h2>
+            </div>
+            <div class="amenities-grid">
+                <div class="amenity-card" data-glow-color-1="#3a6b1e" data-glow-color-2="#8b7355" data-glow-color-3="#c9a961">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">🛏️</div>
+                    <h3 class="amenity-title" data-i18n="amenity1-title">Prostrane Spavaće Sobe</h3>
+                    <p class="amenity-description" data-i18n="amenity1-desc">
+                        Udobni kreveti s premium posteljinom, prirodno svjetlo i pogled na zelenilo
+                        za miran i osvježavajući san.
+                    </p>
+                </div>
+                <div class="amenity-card" data-glow-color-1="#c9a961" data-glow-color-2="#3a6b1e" data-glow-color-3="#8b7355">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">♨️</div>
+                    <h3 class="amenity-title" data-i18n="amenity2-title">Jacuzzi i Sauna</h3>
+                    <p class="amenity-description" data-i18n="amenity2-desc">
+                        Opustite se u privatnom jacuzziju ili uživajte u blagodatima saune.
+                        Savršena kombinacija za potpuno opuštanje tijela i uma.
+                    </p>
+                </div>
+                <div class="amenity-card" data-glow-color-1="#8b7355" data-glow-color-2="#c9a961" data-glow-color-3="#3a6b1e">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">🌿</div>
+                    <h3 class="amenity-title" data-i18n="amenity3-title">Privatna Terasa i Vrt</h3>
+                    <p class="amenity-description" data-i18n="amenity3-desc">
+                        Prostrana vanjska površina s vrtnim namještajem, savršena za jutarnju kavu
+                        ili večernje opuštanje pod zvijezdama.
+                    </p>
+                </div>
+                <div class="amenity-card" data-glow-color-1="#3a6b1e" data-glow-color-2="#c9a961" data-glow-color-3="#8b7355">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">❄️</div>
+                    <h3 class="amenity-title" data-i18n="amenity4-title">Klima Uređaj</h3>
+                    <p class="amenity-description" data-i18n="amenity4-desc">
+                        Moderni klima uređaji u svim prostorijama osiguravaju ugodnu temperaturu
+                        tokom cijele godine, bez obzira na vanjske uvjete.
+                    </p>
+                </div>
+                <div class="amenity-card" data-glow-color-1="#c9a961" data-glow-color-2="#8b7355" data-glow-color-3="#3a6b1e">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">📶</div>
+                    <h3 class="amenity-title" data-i18n="amenity5-title">Wi-Fi i Smart TV</h3>
+                    <p class="amenity-description" data-i18n="amenity5-desc">
+                        Brzi bežični internet i pametni televizor s pristupom streaming servisima
+                        za one trenutke kada želite biti povezani.
+                    </p>
+                </div>
+                <div class="amenity-card" data-glow-color-1="#8b7355" data-glow-color-2="#3a6b1e" data-glow-color-3="#c9a961">
+                    <div class="amenity-card-glow"></div>
+                    <div class="amenity-card-glow-blur"></div>
+                    <div class="amenity-icon">🅿️</div>
+                    <h3 class="amenity-title" data-i18n="amenity6-title">Besplatno Parkiranje</h3>
+                    <p class="amenity-description" data-i18n="amenity6-desc">
+                        Sigurno privatno parkiralište na vlastitom posjedu,
+                        s dovoljno mjesta za nekoliko vozila.
+                    </p>
+                </div>
+            </div>
+
+            <div class="amenities-extra">
+                <h3 class="extra-title" data-i18n="amenities-extra-title">Dodatno na Raspolaganju</h3>
+                <div class="extra-list">
+                    <span class="extra-item">🧺 Perilica rublja</span>
+                    <span class="extra-item">🍖 Roštilj</span>
+                    <span class="extra-item">☕ Kava i čaj</span>
+                    <span class="extra-item">🧴 Kupaonski pribor</span>
+                    <span class="extra-item">🎲 Društvene igre</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galerija" class="gallery">
+        <div class="container-full">
+            <div class="section-header">
+                <span class="section-subtitle" data-i18n="gallery-subtitle">Galerija</span>
+                <h2 class="section-title" data-i18n="gallery-title">Doživite Vita Natura</h2>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item" data-category="exterior">
+                    <img src="./terasa.jpg" alt="Terasa s pogledom" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-1">Terasa</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="exterior">
+                    <img src="./dvoriste.jpg" alt="Dvorište i vrt" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-2">Dvorište</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="interior">
+                    <img src="./jacuzzi.jpeg" alt="Jacuzzi i sauna" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-3">Jacuzzi & Sauna</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="interior">
+                    <img src="./spavaca.jpg" alt="Spavaća soba" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-4">Spavaća Soba</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="interior">
+                    <img src="./kuhinja.jpg" alt="Kuhinja" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-5">Kuhinja</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="nature">
+                    <img src="./pogled.jpg" alt="Pogled na prirodu" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption" data-i18n="gallery-caption-6">Pogled</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lokacija" class="location">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" data-i18n="location-subtitle">Lokacija</span>
+                <h2 class="section-title" data-i18n="location-title">U Srcu Hrvatskog Zagorja</h2>
+            </div>
+            <div class="location-content">
+                <div class="location-info">
+                    <p class="lead" data-i18n="location-lead">
+                        Vita Natura smještena je u mirnom kutku Varaždinske županije,
+                        okružena bujnom vegetacijom i prirodnim ljepotama Zagorja.
+                    </p>
+                    <div class="location-highlights">
+                        <div class="location-item">
+                            <span class="location-icon">♨️</span>
+                            <div>
+                                <h4 data-i18n="location-item1-title">Varaždinske Toplice</h4>
+                                <p data-i18n="location-item1-desc">3 km • 5 min vožnje • Termalni spa centar</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <span class="location-icon">🏛️</span>
+                            <div>
+                                <h4 data-i18n="location-item2-title">Grad Varaždin</h4>
+                                <p data-i18n="location-item2-desc">20 km • 20 min vožnje • Barokni grad s bogatom kulturom</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <span class="location-icon">🏰</span>
+                            <div>
+                                <h4 data-i18n="location-item3-title">Trakošćan</h4>
+                                <p data-i18n="location-item3-desc">35 km • 35 min vožnje • Prekrasan dvorac iz 13. stoljeća</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <span class="location-icon">💆</span>
+                            <div>
+                                <h4 data-i18n="location-item4-title">Terme Tuhelj</h4>
+                                <p data-i18n="location-item4-desc">45 km • 40 min vožnje • Wellness i aquapark</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <span class="location-icon">✈️</span>
+                            <div>
+                                <h4 data-i18n="location-item5-title">Zagreb Aerodrom</h4>
+                                <p data-i18n="location-item5-desc">85 km • 1 sat vožnje • Međunarodna povezanost</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <span class="location-icon">🥾</span>
+                            <div>
+                                <h4 data-i18n="location-item6-title">Planinarske Staze</h4>
+                                <p data-i18n="location-item6-desc">U neposrednoj blizini • Ivančica, Strahinščica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <div class="map-placeholder" id="map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2769.8246583875547!2d16.472227776893654!3d46.23878057111612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476603a723b12d37%3A0xb20ee5c5acb4a472!2sKu%C4%87a%20za%20odmor%20Vita%20Natura!5e0!3m2!1sen!2shr!4v1710950000000!5m2!1sen!2shr"
+                            width="100%"
+                            height="100%"
+                            style="border:0; border-radius: 12px;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Vita Natura Location Map">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" data-i18n="contact-subtitle">Kontakt i Rezervacija</span>
+                <h2 class="section-title" data-i18n="contact-title">Rezervirajte Svoj Bijeg u Prirodu</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p class="lead" data-i18n="contact-lead">
+                        Spremni ste za nezaboravan odmor? Kontaktirajte nas i rezervirajte svoj boravak u Vita Natura.
+                    </p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <span class="method-icon">📧</span>
+                            <div>
+                                <h4 data-i18n="contact-email">Email</h4>
+                                <a href="mailto:steficamusulin@gmail.com">steficamusulin@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <span class="method-icon">📱</span>
+                            <div>
+                                <h4 data-i18n="contact-phone">Telefon</h4>
+                                <a href="tel:+385915178445">+385 91 517 8445</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <span class="method-icon">💬</span>
+                            <div>
+                                <h4 data-i18n="contact-whatsapp">WhatsApp</h4>
+                                <a href="https://wa.me/385915178445" target="_blank" data-i18n="contact-whatsapp-link">Pošaljite poruku</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-platforms">
+                        <h4 data-i18n="contact-platforms">Rezervirajte putem</h4>
+                        <div class="platform-links">
+                            <a href="https://www.booking.com/hotel/hr/vita-natura-rukljevina.hr.html?aid=356980&label=gog235jc-10CAsoZUIWdml0YS1uYXR1cmEtcnVrbGpldmluYUgQWANoDogBAZgBM7gBB8gBDNgBA-gBAfgBAYgCAagCAbgCxN70zQbAAgHSAiQ2NTlmYjE0My0zN2FmLTQwZTYtOGQyOC1mMDRiYWM2NjFjZGXYAgHgAgE&sid=b34b1ef6473a3f426319d1cf95551cf1&dest_id=-91873&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1774006087&srpvid=ce9850a223a80ca3&type=total&ucfs=1" class="platform-link" target="_blank" rel="noopener noreferrer">
+                                <span>Booking.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm" action="mailto:steficamusulin@gmail.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name" data-i18n="form-name">Ime i Prezime *</label>
+                            <input type="text" id="name" name="Ime i Prezime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="form-email">Email *</label>
+                            <input type="email" id="email" name="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="form-phone">Telefon</label>
+                            <input type="tel" id="phone" name="Telefon">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin" data-i18n="form-checkin">Dolazak *</label>
+                                <input type="date" id="checkin" name="Dolazak" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout" data-i18n="form-checkout">Odlazak *</label>
+                                <input type="date" id="checkout" name="Odlazak" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests" data-i18n="form-guests">Broj Gostiju *</label>
+                            <select id="guests" name="Broj gostiju" required>
+                                <option value="" data-i18n="form-guests-select">Odaberite...</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form-message">Poruka</label>
+                            <textarea id="message" name="Poruka" rows="4" data-i18n-placeholder="form-message-placeholder" placeholder="Recite nam nešto o vašim planovima ili posebnim zahtjevima..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" data-i18n="form-submit">Pošaljite Upit</button>
+                        <p class="form-note" data-i18n="form-required">* Obavezna polja</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <span class="logo-text">Vita Natura</span>
+                    </div>
+                    <p class="footer-tagline" data-i18n="footer-tagline">Odmor u prirodi, odmor u miru.</p>
+                </div>
+                <nav class="footer-nav">
+                    <a href="#pocetna" data-i18n="nav-home">Početna</a>
+                    <a href="#o-nama" data-i18n="nav-about">O Nama</a>
+                    <a href="#sadrzaji" data-i18n="nav-amenities">Sadržaji</a>
+                    <a href="#galerija" data-i18n="nav-gallery">Galerija</a>
+                    <a href="#lokacija" data-i18n="nav-location">Lokacija</a>
+                </nav>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/holidayhome_vitanatura/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/holidayhomevitanatura/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-i18n="footer-copyright">&copy; 2024 Vita Natura. Sva prava pridržana.</p>
+                <p class="footer-location">📍 Rukljevina 15/15, 42223 Rukljevina, Hrvatska</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Povratak na vrh">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+<script>
+const CONFIG={scrollThreshold:100,animationDelay:150,navHeight:80};const translations={hr:{"nav-home":"Početna","nav-about":"O Nama","nav-amenities":"Sadržaji","nav-gallery":"Galerija","nav-location":"Lokacija","nav-book":"Rezerviraj","about-subtitle":"O Nama","about-title":"Vaš Bijeg u Prirodu","about-p1":"Vita Natura nije samo kuća — to je iskustvo. Smještena usred zelenih krajolika Jalzabeta, ova privatna kuća za odmor nudi rijedak spoj potpune privatnosti i ugodnog luksuza.","about-p2":"Probudite se uz zvukove prirode, uživajte u jutarnjoj kavi dok sunce grije vrt, opustite se u toplini jacuzzija ili regenerirajte tijelo u saunom — sve to na jednome mjestu, samo za vas.","about-p3":"Idealno za parove, obitelji i manje grupe koji traže autentičan bijeg od vreve gradskog života.","amenities-subtitle":"Sadržaji","amenities-title":"Sve Što Vam Treba za Savršen Odmor","amenity1-title":"Prostrane Spavaće Sobe","amenity1-desc":"Udobni kreveti s premium posteljinom, prirodno svjetlo i pogled na zelenilo za miran i osvježavajući san.","amenity2-title":"Jacuzzi i Sauna","amenity2-desc":"Opustite se u privatnom jacuzziju ili uživajte u blagodatima saune. Savršena kombinacija za potpuno opuštanje tijela i uma.","amenity3-title":"Privatna Terasa i Vrt","amenity3-desc":"Prostrana vanjska površina s vrtnim namještajem, savršena za jutarnju kavu ili večernje opuštanje pod zvijezdama.","amenity4-title":"Klima Uređaj","amenity4-desc":"Moderni klima uređaji u svim prostorijama osiguravaju ugodnu temperaturu tokom cijele godine, bez obzira na vanjske uvjete.","amenity5-title":"Wi-Fi i Smart TV","amenity5-desc":"Brzi bežični internet i pametni televizor s pristupom streaming servisima za one trenutke kada želite biti povezani.","amenity6-title":"Besplatno Parkiranje","amenity6-desc":"Sigurno privatno parkiralište na vlastitom posjedu, s dovoljno mjesta za nekoliko vozila.","amenities-extra-title":"Dodatno na Raspolaganju","gallery-subtitle":"Galerija","gallery-title":"Doživite Vita Natura","gallery-caption-1":"Terasa","gallery-caption-2":"Dvorište","gallery-caption-3":"Jacuzzi & Sauna","gallery-caption-4":"Spavaća Soba","gallery-caption-5":"Kuhinja","gallery-caption-6":"Pogled","location-subtitle":"Lokacija","location-title":"U Srcu Hrvatskog Zagorja","location-lead":"Vita Natura smještena je u mirnom kutku Varaždinske županije, okružena bujnom vegetacijom i prirodnim ljepotama Zagorja.","location-item1-title":"Varaždinske Toplice","location-item1-desc":"3 km • 5 min vožnje • Termalni spa centar","location-item2-title":"Grad Varaždin","location-item2-desc":"20 km • 20 min vožnje • Barokni grad s bogatom kulturom","location-item3-title":"Trakošćan","location-item3-desc":"35 km • 35 min vožnje • Prekrasan dvorac iz 13. stoljeća","location-item4-title":"Terme Tuhelj","location-item4-desc":"45 km • 40 min vožnje • Wellness i aquapark","location-item5-title":"Zagreb Aerodrom","location-item5-desc":"85 km • 1 sat vožnje • Međunarodna povezanost","location-item6-title":"Planinarske Staze","location-item6-desc":"U neposrednoj blizini • Ivančica, Strahinščica","contact-subtitle":"Kontakt i Rezervacija","contact-title":"Rezervirajte Svoj Bijeg u Prirodu","contact-lead":"Spremni ste za nezaboravan odmor? Kontaktirajte nas i rezervirajte svoj boravak u Vita Natura.","contact-email":"Email","contact-phone":"Telefon","contact-whatsapp":"WhatsApp","contact-whatsapp-link":"Pošaljite poruku","contact-platforms":"Rezervirajte putem","form-name":"Ime i Prezime","form-email":"Email","form-phone":"Telefon","form-checkin":"Dolazak","form-checkout":"Odlazak","form-guests":"Broj Gostiju","form-guests-select":"Odaberite...","form-message":"Poruka","form-message-placeholder":"Recite nam nešto o vašim planovima ili posebnim zahtjevima...","form-submit":"Pošaljite Upit","form-required":"* Obavezna polja","footer-tagline":"Odmor u prirodi, odmor u miru.","footer-copyright":"© 2026 Vita Natura. Sva prava pridržana."},en:{"nav-home":"Home","nav-about":"About","nav-amenities":"Amenities","nav-gallery":"Gallery","nav-location":"Location","nav-book":"Book Now","about-subtitle":"About Us","about-title":"Your Escape to Nature","about-p1":"Vita Natura is not just a house — it's an experience. Nestled in the green landscapes of Jalzabet, this private vacation home offers a rare blend of complete privacy and comfortable luxury.","about-p2":"Wake up to the sounds of nature, enjoy your morning coffee while the sun warms the garden, relax in the warmth of the jacuzzi or rejuvenate your body in the sauna — all in one place, just for you.","about-p3":"Ideal for couples, families, and small groups seeking an authentic escape from the hustle and bustle of city life.","amenities-subtitle":"Amenities","amenities-title":"Everything You Need for a Perfect Stay","amenity1-title":"Spacious Bedrooms","amenity1-desc":"Comfortable beds with premium linens, natural light and greenery views for a peaceful and refreshing sleep.","amenity2-title":"Jacuzzi & Sauna","amenity2-desc":"Relax in the private jacuzzi or enjoy the benefits of the sauna. The perfect combination for complete relaxation of body and mind.","amenity3-title":"Private Terrace & Garden","amenity3-desc":"Spacious outdoor area with garden furniture, perfect for morning coffee or evening relaxation under the stars.","amenity4-title":"Air Conditioning","amenity4-desc":"Modern air conditioning units in all rooms ensure a comfortable temperature throughout the year, regardless of outdoor conditions.","amenity5-title":"Wi-Fi & Smart TV","amenity5-desc":"Fast wireless internet and smart TV with access to streaming services for those moments when you want to stay connected.","amenity6-title":"Free Parking","amenity6-desc":"Secure private parking on the property, with enough space for several vehicles.","amenities-extra-title":"Additional Amenities","gallery-subtitle":"Gallery","gallery-title":"Experience Vita Natura","gallery-caption-1":"Terrace","gallery-caption-2":"Garden","gallery-caption-3":"Jacuzzi & Sauna","gallery-caption-4":"Bedroom","gallery-caption-5":"Kitchen","gallery-caption-6":"View","location-subtitle":"Location","location-title":"In the Heart of Croatian Zagorje","location-lead":"Vita Natura is located in a peaceful corner of Varaždin County, surrounded by lush vegetation and natural beauties of Zagorje.","location-item1-title":"Varaždinske Toplice","location-item1-desc":"3 km • 5 min drive • Thermal spa center","location-item2-title":"Varaždin City","location-item2-desc":"20 km • 20 min drive • Baroque city with rich culture","location-item3-title":"Trakošćan Castle","location-item3-desc":"35 km • 35 min drive • Beautiful 13th century castle","location-item4-title":"Terme Tuhelj","location-item4-desc":"45 km • 40 min drive • Wellness and aquapark","location-item5-title":"Zagreb Airport","location-item5-desc":"85 km • 1 hour drive • International connections","location-item6-title":"Hiking Trails","location-item6-desc":"In close proximity • Ivančica, Strahinščica","contact-subtitle":"Contact & Booking","contact-title":"Book Your Escape to Nature","contact-lead":"Ready for an unforgettable vacation? Contact us and book your stay at Vita Natura.","contact-email":"Email","contact-phone":"Phone","contact-whatsapp":"WhatsApp","contact-whatsapp-link":"Send message","contact-platforms":"Book via","form-name":"Full Name","form-email":"Email","form-phone":"Phone","form-checkin":"Check-in","form-checkout":"Check-out","form-guests":"Number of Guests","form-guests-select":"Select...","form-message":"Message","form-message-placeholder":"Tell us about your plans or special requirements...","form-submit":"Send Inquiry","form-required":"* Required fields","footer-tagline":"Rest in nature, rest in peace.","footer-copyright":"© 2026 Vita Natura. All rights reserved."},de:{"nav-home":"Startseite","nav-about":"Über Uns","nav-amenities":"Ausstattung","nav-gallery":"Galerie","nav-location":"Lage","nav-book":"Jetzt Buchen","about-subtitle":"Über Uns","about-title":"Ihre Flucht in die Natur","about-p1":"Vita Natura ist nicht nur ein Haus — es ist ein Erlebnis. Eingebettet in die grüne Landschaft von Jalzabet bietet dieses private Ferienhaus eine seltene Mischung aus absoluter Privatsphäre und komfortablem Luxus.","about-p2":"Wachen Sie mit den Klängen der Natur auf, genießen Sie Ihren Morgenkaffee, während die Sonne den Garten wärmt, entspannen Sie sich in der Wärme des Whirlpools oder regenerieren Sie Ihren Körper in der Sauna — alles an einem Ort, nur für Sie.","about-p3":"Ideal für Paare, Familien und kleine Gruppen, die eine authentische Flucht aus der Hektik des Stadtlebens suchen.","amenities-subtitle":"Ausstattung","amenities-title":"Alles, Was Sie für Einen Perfekten Aufenthalt Brauchen","amenity1-title":"Geräumige Schlafzimmer","amenity1-desc":"Bequeme Betten mit Premium-Bettwäsche, natürliches Licht und Blick ins Grüne für einen ruhigen und erfrischenden Schlaf.","amenity2-title":"Jacuzzi & Sauna","amenity2-desc":"Entspannen Sie im privaten Jacuzzi oder genießen Sie die Vorzüge der Sauna. Die perfekte Kombination für vollständige Entspannung von Körper und Geist.","amenity3-title":"Private Terrasse & Garten","amenity3-desc":"Großzügiger Außenbereich mit Gartenmöbeln, perfekt für Morgenkaffee oder Abendentspannung unter den Sternen.","amenity4-title":"Klimaanlage","amenity4-desc":"Moderne Klimaanlagen in allen Räumen sorgen das ganze Jahr über für eine angenehme Temperatur, unabhängig von den Außenbedingungen.","amenity5-title":"WLAN & Smart-TV","amenity5-desc":"Schnelles WLAN und Smart-TV mit Zugang zu Streaming-Diensten für die Momente, in denen Sie verbunden bleiben möchten.","amenity6-title":"Kostenlose Parkplätze","amenity6-desc":"Sicherer privater Parkplatz auf dem Grundstück mit ausreichend Platz für mehrere Fahrzeuge.","amenities-extra-title":"Zusätzliche Ausstattung","gallery-subtitle":"Galerie","gallery-title":"Erleben Sie Vita Natura","gallery-caption-1":"Terrasse","gallery-caption-2":"Garten","gallery-caption-3":"Jacuzzi & Sauna","gallery-caption-4":"Schlafzimmer","gallery-caption-5":"Küche","gallery-caption-6":"Aussicht","location-subtitle":"Lage","location-title":"Im Herzen des Kroatischen Zagorje","location-lead":"Vita Natura befindet sich in einer ruhigen Ecke der Gespanschaft Varaždin, umgeben von üppiger Vegetation und natürlichen Schönheiten des Zagorje.","location-item1-title":"Varaždinske Toplice","location-item1-desc":"3 km • 5 Min. Fahrt • Thermal-Spa-Zentrum","location-item2-title":"Stadt Varaždin","location-item2-desc":"20 km • 20 Min. Fahrt • Barockstadt mit reicher Kultur","location-item3-title":"Schloss Trakošćan","location-item3-desc":"35 km • 35 Min. Fahrt • Wunderschönes Schloss aus dem 13. Jahrhundert","location-item4-title":"Terme Tuhelj","location-item4-desc":"45 km • 40 Min. Fahrt • Wellness und Aquapark","location-item5-title":"Flughafen Zagreb","location-item5-desc":"85 km • 1 Stunde Fahrt • Internationale Verbindungen","location-item6-title":"Wanderwege","location-item6-desc":"In unmittelbarer Nähe • Ivančica, Strahinščica","contact-subtitle":"Kontakt & Buchung","contact-title":"Buchen Sie Ihre Flucht in die Natur","contact-lead":"Bereit für einen unvergesslichen Urlaub? Kontaktieren Sie uns und buchen Sie Ihren Aufenthalt bei Vita Natura.","contact-email":"E-Mail","contact-phone":"Telefon","contact-whatsapp":"WhatsApp","contact-whatsapp-link":"Nachricht senden","contact-platforms":"Buchen über","form-name":"Vollständiger Name","form-email":"E-Mail","form-phone":"Telefon","form-checkin":"Anreise","form-checkout":"Abreise","form-guests":"Anzahl der Gäste","form-guests-select":"Wählen...","form-message":"Nachricht","form-message-placeholder":"Erzählen Sie uns von Ihren Plänen oder besonderen Wünschen...","form-submit":"Anfrage Senden","form-required":"* Pflichtfelder","footer-tagline":"Ruhe in der Natur, Ruhe im Frieden.","footer-copyright":"© 2026 Vita Natura. Alle Rechte vorbehalten."}};function debounce(t,e){let n;return function(...o){clearTimeout(n),n=setTimeout(()=>t(...o),e)}}function smoothScrollTo(t){const e=document.querySelector(t);if(e){const t=e.getBoundingClientRect().top+window.pageYOffset-CONFIG.navHeight;window.scrollTo({top:t,behavior:"smooth"})}}class LanguageSwitcher{constructor(){this.currentLang=localStorage.getItem("vita-natura-lang")||"hr",this.langButtons=document.querySelectorAll(".lang-btn"),this.init()}init(){this.setLanguage(this.currentLang,!1),this.setupLanguageButtons()}setupLanguageButtons(){this.langButtons.forEach(t=>{t.addEventListener("click",()=>{const e=t.getAttribute("data-lang");this.setLanguage(e,!0)})})}setLanguage(t,e=!0){this.currentLang=t,this.langButtons.forEach(e=>{e.getAttribute("data-lang")===t?e.classList.add("active"):e.classList.remove("active")}),this.translatePage(t),e&&localStorage.setItem("vita-natura-lang",t),document.documentElement.setAttribute("lang",t)}translatePage(t){const e=document.querySelectorAll("[data-i18n]");e.forEach(e=>{const n=e.getAttribute("data-i18n"),o=translations[t][n];o&&(o.includes("<br>")?e.innerHTML=o:e.textContent=o)});const n=document.querySelectorAll("[data-i18n-placeholder]");n.forEach(e=>{const n=e.getAttribute("data-i18n-placeholder"),o=translations[t][n];o&&e.setAttribute("placeholder",o)})}}class Navigation{constructor(){this.navbar=document.getElementById("navbar"),this.menuToggle=document.getElementById("menuToggle"),this.navMenu=document.getElementById("navMenu"),this.navLinks=document.querySelectorAll(".nav-link"),this.init()}init(){this.setupScrollEffect(),this.setupMobileMenu(),this.setupSmoothScroll(),this.setupActiveLink()}setupScrollEffect(){const t=()=>{const t=window.pageYOffset;t>CONFIG.scrollThreshold?this.navbar.classList.add("scrolled"):this.navbar.classList.remove("scrolled")};window.addEventListener("scroll",debounce(t,10))}setupMobileMenu(){this.menuToggle.addEventListener("click",()=>{this.toggleMenu()}),this.navLinks.forEach(t=>{t.addEventListener("click",()=>{this.navMenu.classList.contains("active")&&this.toggleMenu()})}),document.addEventListener("click",t=>{this.navbar.contains(t.target)||!this.navMenu.classList.contains("active")||this.toggleMenu()})}toggleMenu(){this.menuToggle.classList.toggle("active"),this.navMenu.classList.toggle("active"),document.body.style.overflow=this.navMenu.classList.contains("active")?"hidden":""}setupSmoothScroll(){this.navLinks.forEach(t=>{t.addEventListener("click",e=>{const n=t.getAttribute("href");n.startsWith("#")&&(e.preventDefault(),smoothScrollTo(n))})})}setupActiveLink(){const t=document.querySelectorAll("section[id]"),e=()=>{const e=window.pageYOffset;t.forEach(t=>{const n=t.offsetHeight,o=t.offsetTop-CONFIG.navHeight-100,i=t.getAttribute("id"),a=document.querySelector(`.nav-link[href="#${i}"]`);a&&e>o&&e<=o+n&&(this.navLinks.forEach(t=>t.classList.remove("active")),a.classList.add("active"))})};window.addEventListener("scroll",debounce(e,50))}}class AnimationObserver{constructor(){this.observerOptions={threshold:.1,rootMargin:"0px 0px -100px 0px"},this.init()}init(){const t=new IntersectionObserver(t=>{t.forEach(t=>{t.isIntersecting&&(t.target.style.opacity="1",t.target.style.transform="translateY(0)")})},this.observerOptions),e=document.querySelectorAll("section");e.forEach(e=>{e.style.opacity="0",e.style.transform="translateY(30px)",e.style.transition="opacity 0.6s ease, transform 0.6s ease",t.observe(e)});const n=document.querySelectorAll(".amenity-card, .location-item");n.forEach((e,n)=>{e.style.opacity="0",e.style.transform="translateY(30px)",e.style.transition=`opacity 0.6s ease ${.1*n}s, transform 0.6s ease ${.1*n}s`,t.observe(e)})}}class Gallery{constructor(){this.galleryItems=document.querySelectorAll(".gallery-item"),this.init()}init(){this.setupLightbox(),this.setupLazyLoading()}setupLightbox(){this.galleryItems.forEach(t=>{t.addEventListener("click",()=>{const e=t.querySelector("img");this.openLightbox(e.src,e.alt)})})}openLightbox(t,e){const n=document.createElement("div");n.className="lightbox",n.innerHTML=`<div class="lightbox-content"><button class="lightbox-close" aria-label="Zatvori">&times;</button><img src="${t}" alt="${e}"><p class="lightbox-caption">${e}</p></div>`;const o=document.createElement("style");o.textContent=".lightbox{position:fixed;inset:0;background-color:rgba(0,0,0,.95);z-index:10000;display:flex;align-items:center;justify-content:center;padding:2rem;animation:fadeIn .3s ease}.lightbox-content{position:relative;max-width:1200px;max-height:90vh;display:flex;flex-direction:column;align-items:center;gap:1rem}.lightbox-content img{max-width:100%;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.5)}.lightbox-close{position:absolute;top:-50px;right:0;background:0 0;border:none;color:#fff;font-size:3rem;cursor:pointer;width:50px;height:50px;display:flex;align-items:center;justify-content:center;transition:transform .3s ease}.lightbox-close:hover{transform:scale(1.2)}.lightbox-caption{color:#fff;font-size:1.125rem;text-align:center}@keyframes fadeIn{from{opacity:0}to{opacity:1}}",document.head.appendChild(o),document.body.appendChild(n),document.body.style.overflow="hidden";const i=n.querySelector(".lightbox-close");i.addEventListener("click",()=>this.closeLightbox(n)),n.addEventListener("click",t=>{t.target===n&&this.closeLightbox(n)});const a=t=>{"Escape"===t.key&&(this.closeLightbox(n),document.removeEventListener("keydown",a))};document.addEventListener("keydown",a)}closeLightbox(t){t.style.animation="fadeOut 0.3s ease",setTimeout(()=>{t.remove(),document.body.style.overflow=""},300)}setupLazyLoading(){if("loading"in HTMLImageElement.prototype)return;const t=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const n=e.target;n.src=n.dataset.src||n.src,t.unobserve(n)}})});document.querySelectorAll('img[loading="lazy"]').forEach(e=>{t.observe(e)})}}class ContactForm{constructor(){this.form=document.getElementById("contactForm"),this.init()}init(){this.form&&(this.setupFormValidation(),this.setupFormSubmission(),this.setupDateValidation())}setupFormValidation(){this.form.querySelectorAll("input, select, textarea").forEach(t=>{t.addEventListener("blur",()=>{this.validateField(t)}),t.addEventListener("input",()=>{t.classList.contains("error")&&this.validateField(t)})})}validateField(t){const e=t.value.trim();let n=!0,o="";return t.hasAttribute("required")&&!e?(n=!1,o="Ovo polje je obavezno"):"email"===t.type&&e&&!this.isValidEmail(e)?(n=!1,o="Unesite valjanu email adresu"):"tel"===t.type&&e&&!this.isValidPhone(e)&&(n=!1,o="Unesite valjan telefonski broj"),this.showFieldError(t,n,o),n}isValidEmail(t){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)}isValidPhone(t){return/^[\d\s\+\-\(\)]{8,}$/.test(t)}showFieldError(t,e,n){const o=t.closest(".form-group");let i=o.querySelector(".field-error");e?(t.classList.remove("error"),i&&i.remove()):(t.classList.add("error"),i||(i=document.createElement("span"),i.className="field-error",i.style.cssText="color: #d32f2f; font-size: 0.875rem; margin-top: 0.25rem;",o.appendChild(i)),i.textContent=n)}setupDateValidation(){const t=document.getElementById("checkin"),e=document.getElementById("checkout");if(!t||!e)return;const n=(new Date).toISOString().split("T")[0];t.setAttribute("min",n),e.setAttribute("min",n),t.addEventListener("change",()=>{t.value&&(e.setAttribute("min",t.value),e.value&&e.value<=t.value&&(e.value=""))})}setupFormSubmission(){this.form.addEventListener("submit",t=>{t.preventDefault();const e=this.form.querySelectorAll("input[required], select[required], textarea[required]");let n=!0;if(e.forEach(t=>{this.validateField(t)||(n=!1)}),!n)return void this.showNotification("Molimo ispunite sva obavezna polja ispravno","error");const o=new FormData(this.form);console.log("Form data:",Object.fromEntries(o)),this.submitForm()})}async submitForm(){const t=this.form.querySelector('button[type="submit"]'),e=t.textContent;t.disabled=!0,t.textContent="Šaljem...",await new Promise(t=>setTimeout(t,1500)),this.showNotification("Hvala! Vaš upit je uspješno poslan. Kontaktirat ćemo vas uskoro.","success"),this.form.reset(),t.disabled=!1,t.textContent=e}showNotification(t,e="info"){const n=document.createElement("div");n.className=`notification notification-${e}`,n.textContent=t;const o=document.createElement("style");o.textContent=".notification{position:fixed;top:100px;right:2rem;padding:1rem 1.5rem;background-color:#fff;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;animation:slideIn .3s ease;max-width:400px}.notification-success{border-left:4px solid #2d5016;color:#2d5016}.notification-error{border-left:4px solid #d32f2f;color:#d32f2f}@keyframes slideIn{from{transform:translateX(400px);opacity:0}to{transform:translateX(0);opacity:1}}@keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(400px);opacity:0}}",document.head.appendChild(o),document.body.appendChild(n),setTimeout(()=>{n.style.animation="slideOut 0.3s ease",setTimeout(()=>n.remove(),300)},5e3)}}class BackToTop{constructor(){this.button=document.getElementById("backToTop"),this.init()}init(){this.button&&(this.setupScrollListener(),this.setupClickHandler())}setupScrollListener(){const t=()=>{window.pageYOffset>300?this.button.classList.add("visible"):this.button.classList.remove("visible")};window.addEventListener("scroll",debounce(t,100))}setupClickHandler(){this.button.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})}}class AmenityGlowEffect{constructor(){this.cards=document.querySelectorAll(".amenity-card"),this.init()}init(){this.cards.forEach(t=>{const e=t.querySelector(".amenity-card-glow-blur"),n=t.dataset.glowColor1||"#3a6b1e",o=t.dataset.glowColor2||"#8b7355",i=t.dataset.glowColor3||"#c9a961";t.style.setProperty("--glow-color-1",n),t.style.setProperty("--glow-color-2",o),t.style.setProperty("--glow-color-3",i),t.addEventListener("mousemove",n=>{const o=t.getBoundingClientRect(),i=(n.clientX-o.left)/o.width*100,a=(n.clientY-o.top)/o.height*100;e&&(e.style.setProperty("--mouse-x",`${i}%`),e.style.setProperty("--mouse-y",`${a}%`))}),t.addEventListener("mouseleave",()=>{e&&(e.style.setProperty("--mouse-x","50%"),e.style.setProperty("--mouse-y","50%"))})})}}class BackgroundGradientAnimation{constructor(){this.interactive=document.getElementById("gradientInteractive"),this.container=document.getElementById("gradientsContainer"),this.curX=0,this.curY=0,this.tgX=0,this.tgY=0,this.init()}init(){this.interactive&&this.container&&(this.setGradientColors(),this.detectSafari(),this.setupInteractiveGradient(),this.animate())}setGradientColors(){const t={gradientBackgroundStart:"rgb(45, 80, 22)",gradientBackgroundEnd:"rgb(58, 107, 30)",firstColor:"58, 107, 30",secondColor:"139, 115, 85",thirdColor:"201, 169, 97",fourthColor:"45, 80, 22",fifthColor:"74, 122, 42",pointerColor:"201, 169, 97",size:"80%",blendingValue:"hard-light"};document.documentElement.style.setProperty("--gradient-background-start",t.gradientBackgroundStart),document.documentElement.style.setProperty("--gradient-background-end",t.gradientBackgroundEnd),document.documentElement.style.setProperty("--first-color",t.firstColor),document.documentElement.style.setProperty("--second-color",t.secondColor),document.documentElement.style.setProperty("--third-color",t.thirdColor),document.documentElement.style.setProperty("--fourth-color",t.fourthColor),document.documentElement.style.setProperty("--fifth-color",t.fifthColor),document.documentElement.style.setProperty("--pointer-color",t.pointerColor),document.documentElement.style.setProperty("--gradient-size",t.size),document.documentElement.style.setProperty("--blending-value",t.blendingValue)}detectSafari(){/^((?!chrome|android).)*safari/i.test(navigator.userAgent)&&this.container&&this.container.classList.add("safari-blur")}setupInteractiveGradient(){const t=document.getElementById("sadrzaji");t&&t.addEventListener("mousemove",t=>{const e=t.getBoundingClientRect();this.tgX=t.clientX-e.left,this.tgY=t.clientY-e.top})}animate(){this.curX+=(this.tgX-this.curX)/20,this.curY+=(this.tgY-this.curY)/20,this.interactive&&(this.interactive.style.transform=`translate(${Math.round(this.curX)}px, ${Math.round(this.curY)}px)`),requestAnimationFrame(()=>this.animate())}}class PerformanceOptimizer{constructor(){this.init()}init(){this.prefetchImages(),this.setupWebFontOptimization()}prefetchImages(){["./images/hero-bg.jpg","./images/about-main.jpg"].forEach(t=>{const e=document.createElement("link");e.rel="prefetch",e.href=t,document.head.appendChild(e)})}setupWebFontOptimization(){"fonts"in document&&Promise.all([document.fonts.load("1rem Montserrat"),document.fonts.load("1rem Cormorant Garamond")]).then(()=>{document.body.classList.add("fonts-loaded")})}}function initializeApp(){new LanguageSwitcher,new Navigation,new AnimationObserver,new Gallery,new ContactForm,new BackToTop,new PerformanceOptimizer,new BackgroundGradientAnimation,new AmenityGlowEffect,setTimeout(()=>{document.body.classList.add("loaded")},100),console.log("🌿 Vita Natura website initialized successfully!")}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",initializeApp):initializeApp();
+</script>
+</body>
+</html>
